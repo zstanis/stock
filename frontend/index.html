@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>股票财富助手</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📈 股票财富助手</h1>
+      <p class="subtitle">实时追踪股票动态，智能分析新闻影响</p>
+      <button id="refreshBtn" class="btn btn-primary">🔄 刷新全部</button>
+    </header>
+
+    <section class="controls">
+      <div class="add-stock">
+        <h2>添加股票</h2>
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="输入股票代码或名称（如：300274、阳光电源）">
+          <button id="searchBtn" class="btn btn-secondary">搜索</button>
+        </div>
+        <div id="searchResults" class="search-results"></div>
+        <div id="addStockInput" class="hidden">
+          <input type="text" id="newStockCode" placeholder="股票代码（如：300274.SZ）">
+          <input type="text" id="newStockName" placeholder="股票名称">
+          <button id="confirmAddBtn" class="btn btn-success">确认添加</button>
+          <button id="cancelAddBtn" class="btn btn-secondary">取消</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stocks-grid" id="stocksGrid">
+      <!-- 股票卡片会在这里动态加载 -->
+      <div class="loading">加载中...</div>
+    </section>
+
+    <footer>
+      <p>数据来源：Tavily API + 模拟数据 | 刷新时间：<span id="lastUpdate"></span></p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  stock-assistant:
+    build: ./backend
+    container_name: stock-wealth-assistant
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - TAVILY_API_KEY=${TAVILY_API_KEY}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/api/dashboard', (r) => {if(r.statusCode===200)process.exit(0);else process.exit(1)})"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+    volumes:
+      # 可选：持久化日志
+      - ./logs:/app/logs
+    networks:
+      - stock-network
+
+networks:
+  stock-network:
+    driver: bridge
